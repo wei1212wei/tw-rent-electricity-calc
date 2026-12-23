@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="NJHihOPoxhMgjlM20nKs-5L0byli69e051ekLOflWjM" />
+  <title>2027 台灣租屋電費新制超收檢核＆18 萬租金特別扣除額省稅計算機（免登入・純本機）</title>
+  <meta name="description" content="免費純瀏覽器本機運作的台灣租屋族防踩雷計算機：依內政部租屋電費新制核對台電當期每度平均電價上限與一年多收金額、附禮貌詢問房東 LINE 訊息，並依所得稅法第 17 條精準試算 18 萬租金特別扣除額省稅（含減除租金補貼與 20% 排富條款判斷）。" />
+  <link rel="canonical" href="https://wei1212wei.github.io/tw-rent-electricity-calc/" />
+  <meta property="og:title" content="2027 台灣租屋電費新制超收檢核＆18 萬租金省稅計算機" />
+  <meta property="og:description" content="輸入台電帳單秒算房東有沒有超收電費，一鍵複製禮貌對帳 LINE 話術＋18 萬租金特別扣除額省稅試算。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wei1212wei.github.io/tw-rent-electricity-calc/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 台灣租屋電費新制超收檢核＆18 萬租金特別扣除額省稅計算機",
+    "url": "https://wei1212wei.github.io/tw-rent-electricity-calc/",
+    "inLanguage": "zh-TW",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --surface:#111827; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --border:#334155; --accent:#14b8a6; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .topbar { background:#020617; border-bottom:1px solid #1e293b; padding:10px 16px; font-size:13px; }
+    .topbar-inner { max-width:1160px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:center; }
+    .topbar a { color:#cbd5e1; text-decoration:none; font-weight:600; margin-right:12px; }
+    .topbar a:hover, .topbar a.active { color:#5eead4; }
+    .wrap { max-width:1160px; margin:0 auto; padding:24px 16px 60px; }
+    .badge { display:inline-block; background:#134e4a; color:#5eead4; border:1px solid #0f766e; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:clamp(22px,3.2vw,30px); }
+    .sub { margin:0 0 18px; color:var(--muted); max-width:860px; font-size:14.5px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .tab-btn { background:var(--surface); color:#cbd5e1; border:1px solid var(--border); padding:9px 16px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit; }
+    .tab-btn.active { background:var(--accent); color:#042f2e; border-color:var(--accent); }
+    .grid { display:grid; grid-template-columns:430px 1fr; gap:20px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:16px; }
+    .panel h2 { margin:0 0 10px; font-size:15.5px; color:#5eead4; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    label.f { display:block; font-size:12.5px; font-weight:700; color:#cbd5e1; margin-top:10px; }
+    input[type="number"], input[type="text"], select, textarea { width:100%; margin-top:4px; padding:8px 10px; background:#0f172a; color:#f8fafc; border:1px solid var(--border); border-radius:8px; font-size:14px; font-family:inherit; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:14px; }
+    @media (max-width:560px) { .kpi-grid { grid-template-columns:1fr; } }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    .kpi.hi { border-color:var(--accent); background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%); }
+    .kpi-l { font-size:11.5px; color:#94a3b8; font-weight:700; }
+    .kpi-v { font-size:26px; font-weight:900; color:#fff; margin-top:3px; }
+    .kpi.hi .kpi-v { color:#5eead4; }
+    .kpi-s { font-size:12px; color:#cbd5e1; margin-top:3px; }
+    .alert { border-radius:12px; padding:12px 15px; font-size:13.5px; margin-bottom:14px; }
+    .alert.warn { background:#450a0a; border:1px solid #9f1239; color:#fecdd3; }
+    .alert.ok { background:#052e16; border:1px solid #15803d; color:#bbf7d0; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 14px; border-radius:9px; border:1px solid transparent; font-size:13.5px; font-weight:800; cursor:pointer; text-decoration:none; font-family:inherit; }
+    .btn-teal { background:var(--accent); color:#042f2e; }
+    .btn-amber { background:var(--amber); color:#0f172a; }
+    .btn-outline { background:#0f172a; color:#e2e8f0; border-color:var(--border); }
+    .cta { background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%); border:2px solid var(--amber); border-radius:14px; padding:18px 20px; margin-top:16px; }
+    .cta h3 { margin:0 0 6px; color:#fde68a; font-size:16px; }
+    .cta p { margin:0 0 12px; color:#e2e8f0; font-size:13.5px; }
+    .hidden { display:none !important; }
+    footer { margin-top:30px; padding-top:14px; border-top:1px solid #1e293b; color:var(--muted); font-size:12.5px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:#5eead4; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong>台灣租屋族＆上班族本機免費工具箱 · 100% 不上傳資料</strong>
+      <nav>
+        <a href="https://wei1212wei.github.io/?lang=zh">🏠 全部免費工具</a>
+        <a href="https://wei1212wei.github.io/tw-rent-electricity-calc/" class="active">⚡ 租屋電費＆省稅</a>
+        <a href="https://wei1212wei.github.io/tw-salary-calc/">💵 薪資＆加班費</a>
+        <a href="https://wei1212wei.github.io/tw-year-end-calc/">🧧 年終與特休</a>
+        <a href="https://wei1212wei.github.io/tw-id-watermark/">🛡️ 證件浮水印</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="badge">純瀏覽器本機運算 · 內政部電費新制＆所得稅法 18 萬租金特別扣除額</div>
+    <h1>2027 台灣租屋電費超收檢核＆18 萬租金特別扣除額省稅計算機</h1>
+    <p class="sub">依內政部住宅租賃電費新制，房東按度計費不得超過台電當期每度平均電價；同時房屋租金已改列「特別扣除額」（每年最高 18 萬，須減租金補貼並適用 20% 排富條款）。一鍵算清有沒有被多收，再複製禮貌對帳 LINE 訊息。</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabElec">1. 租屋電費超收檢核＋LINE 對帳話術</button>
+      <button type="button" class="tab-btn" id="tabTax">2. 18 萬租金特別扣除額省稅＆押金上限</button>
+    </div>
+
+    <!-- MODE 1: ELECTRICITY -->
+    <section id="panelElec" class="grid">
+      <div class="panel">
+        <h2>輸入台電帳單與房東收費標準</h2>
+        <div class="row2">
+          <label class="f">台電當期帳單總金額（NT$）
+            <input type="number" id="billTotalTwd" value="4200" min="0" step="100" />
+          </label>
+          <label class="f">台電當期總用電度數（度）
+            <input type="number" id="billTotalKwh" value="1000" min="1" step="50" />
+          </label>
+        </div>
+        <div class="row2">
+          <label class="f">自己房間分錶度數（度）
+            <input type="number" id="myRoomKwh" value="280" min="0" step="10" />
+          </label>
+          <label class="f">房東跟你收的單價（元/度）
+            <input type="number" id="landlordRate" value="6.0" min="0" step="0.1" />
+          </label>
+        </div>
+        <div class="row2">
+          <label class="f">房東稱呼（供話術用）
+            <input type="text" id="landlordTitle" value="房東" />
+          </label>
+          <label class="f">電費期別（供話術用）
+            <input type="text" id="periodLabel" value="本期" />
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <div class="alert warn" id="elecAlert"></div>
+        <div class="kpi-grid">
+          <div class="kpi hi">
+            <div class="kpi-l">台電當期平均電價（法定每度上限）</div>
+            <div class="kpi-v" id="outCapRate">NT$ 0 / 度</div>
+            <div class="kpi-s">帳單總額 ÷ 總用電度數</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">依平均電價合理應付電費</div>
+            <div class="kpi-v" id="outFairCost">NT$ 0</div>
+            <div class="kpi-s" id="outLandlordCost">房東計價：NT$ 0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">本期可能多付差額</div>
+            <div class="kpi-v" id="outOverPeriod">NT$ 0</div>
+            <div class="kpi-s">超過台電當期平均電價部分</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">推估全年多付電費（以 6 期計）</div>
+            <div class="kpi-v" id="outOverYear">NT$ 0</div>
+            <div class="kpi-s">每 2 個月 1 期 × 6 期</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>禮貌核對台電電費單 LINE 話術（不撕破臉版）</h2>
+          <textarea id="lineMsg" rows="6" readonly></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-teal" id="copyLineBtn">💬 一鍵複製 LINE 核對訊息</button>
+            <span id="copyStatus" style="font-size:13px;color:#5eead4;align-self:center;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 2: RENT TAX DEDUCTION -->
+    <section id="panelTax" class="grid hidden">
+      <div class="panel">
+        <h2>輸入年租金、政府補貼與綜所稅級距</h2>
+        <div class="row2">
+          <label class="f">每月房租金額（NT$）
+            <input type="number" id="monthlyRent" value="16000" min="0" step="500" />
+          </label>
+          <label class="f">當年度租屋月數（1–12 月）
+            <input type="number" id="monthsRented" value="12" min="1" max="12" step="1" />
+          </label>
+        </div>
+        <div class="row2">
+          <label class="f">每月領取政府租金補貼（無填 0）
+            <input type="number" id="monthlySubsidy" value="0" min="0" step="500" />
+          </label>
+          <label class="f">個人綜所稅邊際稅率
+            <select id="marginalTaxPct">
+              <option value="5">5%（淨額 59 萬以下 — 符合資格）</option>
+              <option value="12" selected>12%（59 萬～133 萬 — 符合資格）</option>
+              <option value="20">20%（觸發排富條款 — 不適用）</option>
+              <option value="30">30%（觸發排富條款 — 不適用）</option>
+              <option value="40">40%（觸發排富條款 — 不適用）</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <div class="alert ok" id="taxAlert"></div>
+        <div class="kpi-grid">
+          <div class="kpi hi">
+            <div class="kpi-l">今年報稅預估直接省下所得稅</div>
+            <div class="kpi-v" id="outTaxSaved">NT$ 0</div>
+            <div class="kpi-s" id="outDeductible">可列報特別扣除額：NT$ 0（上限 18 萬）</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">法定押金最高上限（2 個月租金）</div>
+            <div class="kpi-v" id="outMaxDeposit">NT$ 0</div>
+            <div class="kpi-s">租賃條例第 7 條：不得超收逾 2 個月</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">全年實付租金總額</div>
+            <div class="kpi-v" id="outAnnualRent">NT$ 0</div>
+            <div class="kpi-s" id="outAnnualSub">已減除全年政府補貼：NT$ 0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">報稅必備 3 份證明提醒</div>
+            <div class="kpi-v" style="font-size:17px;">租約＋匯款＋設籍/切結</div>
+            <div class="kpi-s">須為自住且無自有住宅（依法令規定）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta">
+      <h3>🧧 年底換約、領年終、準備報稅？</h3>
+      <p>搭配 <strong>2027 台灣上班族年終／轉職談薪／年度存錢全套實戰包</strong>：3 分頁即時公式 Excel（年終 5% 扣繳＆4 倍健保、轉職 Offer 真實時薪、全年 12 個月存錢表）＋離職交接與談薪 Word 範本＋離線計算機——<strong>折扣碼 LAUNCH25 只要 $3.75（約 NT$124，一次買斷免月費）</strong>。</p>
+      <div class="btn-row" style="margin-top:0;">
+        <a class="btn btn-amber" href="https://weiwave3.gumroad.com/l/tw-2027-career-reset/LAUNCH25" target="_blank" rel="noopener">領取 2027 年終轉職實戰包（約 NT$124）→</a>
+        <a class="btn btn-outline" href="https://wei1212wei.github.io/tw-id-watermark/">🛡️ 租屋簽約身分證防盜浮水印</a>
+        <a class="btn btn-outline" href="https://weiwave3.gumroad.com/l/dpxrvc" target="_blank" rel="noopener">🎁 $0+ 免費防踩雷檢查表</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>本工具僅供租屋電費與稅務試算參考，非正式法律或稅務意見；實際規定請以內政部與財政部最新公告為準。100% 純前端開源（MIT）。</span>
+      <span><a href="https://github.com/wei1212wei/tw-rent-electricity-calc" target="_blank" rel="noopener">GitHub 原始碼</a> · <a href="https://wei1212wei.github.io/?lang=zh">全部 18 款免費工具</a></span>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { calculateRentElectricity, calculateRentTaxDeduction, buildLandlordElectricityLineMsg, formatTwd } from './rent.js';
+
+    const $ = (id) => document.getElementById(id);
+
+    function updateElec() {
+      const r = calculateRentElectricity({
+        billTotalTwd: $('billTotalTwd').value,
+        billTotalKwh: $('billTotalKwh').value,
+        myRoomKwh: $('myRoomKwh').value,
+        landlordRatePerKwh: $('landlordRate').value
+      });
+
+      $('outCapRate').textContent = `NT$ ${r.avgLegalCapRate.toFixed(2)} / 度`;
+      $('outFairCost').textContent = formatTwd(r.fairRoomCost);
+      $('outLandlordCost').textContent = `房東計價：${formatTwd(r.landlordRoomCost)}`;
+      $('outOverPeriod').textContent = formatTwd(r.overchargePerPeriod);
+      $('outOverYear').textContent = formatTwd(r.annualOvercharge);
+
+      const alertEl = $('elecAlert');
+      if (r.isOvercharging) {
+        alertEl.className = 'alert warn';
+        alertEl.textContent = `注意：房東計費（${Number($('landlordRate').value).toFixed(2)} 元/度）高於台電當期平均電價（${r.avgLegalCapRate.toFixed(2)} 元/度），本期約多收 ${formatTwd(r.overchargePerPeriod)}（推估全年多付 ${formatTwd(r.annualOvercharge)}）。建議禮貌向房東核對當期台電帳單。`;
+      } else {
+        alertEl.className = 'alert ok';
+        alertEl.textContent = `檢核通過：目前收費單價未超過台電當期每度平均電價（${r.avgLegalCapRate.toFixed(2)} 元/度）。`;
+      }
+
+      $('lineMsg').value = buildLandlordElectricityLineMsg({
+        landlordTitle: $('landlordTitle').value || '房東',
+        periodLabel: $('periodLabel').value || '本期',
+        roomKwh: Number($('myRoomKwh').value) || 0,
+        elecResult: r
+      });
+    }
+
+    function updateTax() {
+      const t = calculateRentTaxDeduction({
+        monthlyRent: $('monthlyRent').value,
+        monthsRented: $('monthsRented').value,
+        monthlySubsidy: $('monthlySubsidy').value,
+        marginalTaxPct: $('marginalTaxPct').value
+      });
+
+      $('outTaxSaved').textContent = formatTwd(t.estimatedTaxSaved);
+      $('outDeductible').textContent = `可列報特別扣除額：${formatTwd(t.deductibleAmount)}（上限 NT$ 180,000）`;
+      $('outMaxDeposit').textContent = formatTwd(t.legalMaxDeposit);
+      $('outAnnualRent').textContent = formatTwd(t.annualRentPaid);
+      $('outAnnualSub').textContent = `已減除全年政府補貼：${formatTwd(t.annualSubsidy)}`;
+
+      const alertEl = $('taxAlert');
+      if (t.hitWealthExclusion) {
+        alertEl.className = 'alert warn';
+        alertEl.textContent = '提醒：依所得稅法第 17 條排富條款，綜所稅適用稅率達 20% 以上（或股利按 28% 分開計稅、基本所得額逾門檻者）不適用房屋租金特別扣除額。';
+      } else {
+        alertEl.className = 'alert ok';
+        alertEl.textContent = `符合資格（稅率低於 20%）：扣除政府補貼後可申報 ${formatTwd(t.deductibleAmount)} 租金特別扣除額，預估今年報稅可省下 ${formatTwd(t.estimatedTaxSaved)}！（可與標準扣除額併用）`;
+      }
+    }
+
+    function switchTab(isElec) {
+      $('panelElec').classList.toggle('hidden', !isElec);
+      $('panelTax').classList.toggle('hidden', isElec);
+      $('tabElec').classList.toggle('active', isElec);
+      $('tabTax').classList.toggle('active', !isElec);
+    }
+
+    ['billTotalTwd', 'billTotalKwh', 'myRoomKwh', 'landlordRate', 'landlordTitle', 'periodLabel'].forEach((id) => {
+      $(id).addEventListener('input', updateElec);
+    });
+    ['monthlyRent', 'monthsRented', 'monthlySubsidy', 'marginalTaxPct'].forEach((id) => {
+      $(id).addEventListener(id === 'marginalTaxPct' ? 'change' : 'input', updateTax);
+    });
+    $('tabElec').addEventListener('click', () => switchTab(true));
+    $('tabTax').addEventListener('click', () => switchTab(false));
+
+    $('copyLineBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('lineMsg').value);
+        $('copyStatus').textContent = '已複製！可直接貼到 LINE 詢問房東。';
+      } catch {
+        $('copyStatus').textContent = '請手動選取文字複製。';
+      }
+      setTimeout(() => { $('copyStatus').textContent = ''; }, 2400);
+    });
+
+    updateElec();
+    updateTax();
+  </script>
+</body>
+</html>
